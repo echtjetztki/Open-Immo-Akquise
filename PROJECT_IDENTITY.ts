@@ -14,7 +14,7 @@
 export const PROJECT_IDENTITY = {
     name: 'Open-Immo-Akquise',
     slug: 'aquise-app',
-    path: 'C:\\Users\\offic\\Dropbox\\Aquise-app',
+    path: 'C:\\Users\\offic\\Dropbox\\Open-Akquise\\Aquise-app',
     github: 'github.com/echtjetztki/Open-Immo-Akquise',
     gitlab: 'gitlab.com/echtjetztki/open-immo-akquise',
     supabase_ref: 'xtbccnetfhzdonjmieky',
