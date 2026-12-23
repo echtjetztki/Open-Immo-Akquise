@@ -2,23 +2,13 @@ import { Pool, PoolConfig } from 'pg';
 
 let pool: Pool | undefined;
 
-// FIX für self-signed certificate Fehler
-if (process.env.NODE_ENV !== 'production' || process.env.VERCEL === '1') {
-    process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
-}
-
-const normalizeConnectionString = (value: string) => {
-    const trimmed = value.trim().replace(/\r?\n/g, '');
-    if (!trimmed) {
-        return '';
-    }
-
-    if (/[?&]sslmode=/.test(trimmed)) {
-        return trimmed;
-    }
-
-    return `${trimmed}${trimmed.includes('?') ? '&' : '?'}sslmode=require`;
-};
+// pg laesst ein sslmode in der URL die ssl-Option des Pools ueberschreiben, deshalb entfernen.
+// ponytail: Supabase-Zertifikat wird nur fuer diese Verbindung nicht geprueft; strenger waere das Supabase-CA-Zertifikat in ssl.ca.
+const normalizeConnectionString = (value: string) =>
+    value
+        .trim()
+        .replace(/\r?\n/g, '')
+        .replace(/([?&])sslmode=[^&]*(&|$)/, (_match, separator, next) => (next ? separator : ''));
 
 export const getDatabaseSource = () => {
     if ((process.env.SUPABASE_DATABASE_URL || '').trim()) {
